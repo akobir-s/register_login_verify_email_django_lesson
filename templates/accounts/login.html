@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<section class="confirm-wrap">
+    <div class="panel auth">
+        <h1 class="panel__title">Login account</h1>
+
+        {% if error %}
+            <p class="auth__error">{{ error }}</p>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label class="field">
+                <span class="field__label">Username</span>
+                <input type="text" name="username" value="{{ username }}" class="input" required>
+            </label>
+
+            
+            <label class="field">
+                <span class="field__label">Password</span>
+                <input type="password" name="password" class="input" required>
+            </label>
+
+            
+
+            <button type="submit" class="btn btn--gold">Login</button>
+        </form>
+
+        <p class="auth__text">Dont u have an account? <a href="{% url 'register' %}">REgister </a></p>
+    </div>
+</section>
+{% endblock %}
