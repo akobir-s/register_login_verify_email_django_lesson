@@ -10,6 +10,12 @@
     <header>
         {% if request.user.is_authenticated %}
             <p>Username: {{request.user.username}}</p>
+            {% if request.user.avatar %}
+                <img width='50' src="{{request.user.avatar.url}}" alt="{{request.user.username}}">
+            {% else %}
+                <p>Not avatar</p>
+            {% endif %}
+
             <form method='post' action="{% url "logout" %}">
                 {% csrf_token %}
                 <button type='submit'>logout</button>

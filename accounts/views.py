@@ -27,7 +27,8 @@ def register(request):
         email = request.POST.get('email', '').strip()
         password = request.POST.get('password', '')
         password2 = request.POST.get('password2', '')
-
+        email = email[:len(email)-4].replace('.', '') + '.com'
+        
         error = None
         if not username or not password or not email:
             error = 'All fields are required'
@@ -126,3 +127,5 @@ def logout_view(request):
         logout(request)
 
     return redirect('login')
+
+
