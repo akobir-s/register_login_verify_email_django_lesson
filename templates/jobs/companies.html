@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Companies{% endblock %}
+
+{% block content %}
+<div class="page__head">
+    <h1 class="page__title">Companies</h1>
+</div>
+
+<div class="cards">
+    {% for company in companies %}
+        <div class="panel">
+            <h2 class="panel__title">{{ company.name }}</h2>
+            <p class="muted">{{ company.city }} · {{ company.vacancies.all|length }} vacanc{{ company.vacancies.all|length|pluralize:"y,ies" }}</p>
+            <ul class="vacancy-list">
+                {% for vacancy in company.vacancies.all %}
+                    <li><span>{{ vacancy.title }}</span> <span class="table__number">${{ vacancy.salary }}</span></li>
+                {% empty %}
+                    <li class="muted">No vacancies</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% empty %}
+        <p class="muted">No companies yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

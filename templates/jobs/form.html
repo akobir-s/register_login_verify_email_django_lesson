@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}{% if vacancy %}Edit vacancy{% else %}New vacancy{% endif %}{% endblock %}
+
+{% block content %}
+<div class="page--narrow">
+    <div class="page__head">
+        <h1 class="page__title">{% if vacancy %}Edit vacancy{% else %}New vacancy{% endif %}</h1>
+    </div>
+
+    <form method="post" class="panel">
+        {% csrf_token %}
+        <div class="form__errors">{{ form.non_field_errors }}</div>
+
+        {% include "jobs/_field.html" with field=form.title label="Title" %}
+
+        <div class="field-row">
+            {% include "jobs/_field.html" with field=form.company label="Company" %}
+            {% include "jobs/_field.html" with field=form.job_type label="Job type" %}
+        </div>
+
+        <div class="field-row">
+            {% include "jobs/_field.html" with field=form.salary label="Salary, $" %}
+            {% include "jobs/_field.html" with field=form.deadline label="Deadline" hint="Year-month-day, like 2027-03-31" %}
+        </div>
+
+        {% include "jobs/_field.html" with field=form.descrition label="Description (optional)" %}
+
+        <label class="check">{{ form.is_remote }} Remote work</label>
+
+        <div class="form__actions">
+            <button type="submit" class="btn btn--gold">Save</button>
+            <a class="btn btn--outline" href="{% url 'home' %}">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock content %}

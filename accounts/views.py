@@ -24,10 +24,12 @@ def send_code(user):
 def register(request):
     if request.method == 'POST':
         username = request.POST.get('username', '').strip()
-        email = request.POST.get('email', '').strip()
+        email = request.POST.get('email', '').strip().lower()
         password = request.POST.get('password', '')
         password2 = request.POST.get('password2', '')
-        email = email[:len(email)-4].replace('.', '') + '.com'
+        
+        if email.endswith('@gmail.com'):
+            email = email[:len(email)-4].replace('.', '') + email[len(email)-4:]
         
         error = None
         if not username or not password or not email:
@@ -44,16 +46,16 @@ def register(request):
             elif User.objects.filter(email=email).exists():
                 error = 'This email is already taken'
 
-            if error:
-                return render(request, 'accounts/register.html',
+        if error:
+            return render(request, 'accounts/register.html',
                               {'error': error, 'username': username, 'email':email})
 
                 
 
-            user = User.objects.create_user(username=username, email=email, password=password2, is_active=False)
+        user = User.objects.create_user(username=username, email=email, password=password2, is_active=False)
 
-            send_code(user)
-            return redirect('verify', user.pk)
+        send_code(user)
+        return redirect('verify', user.pk)
         
     return render(request, 'accounts/register.html')
 

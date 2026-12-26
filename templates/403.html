@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}No access{% endblock %}
+
+{% block content %}
+<section class="confirm-wrap">
+    <div class="panel auth error-page">
+        <p class="error-page__code">403</p>
+        <h1 class="panel__title">You don't have access to this page</h1>
+        <p class="auth__text">Your account doesn't have permission to do this.</p>
+        <a class="btn btn--gold" href="{% url 'home' %}">Go to vacancies</a>
+    </div>
+</section>
+{% endblock content %}

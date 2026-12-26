@@ -1,0 +1,594 @@
+/* ==========================================================================
+   Job board styles
+   1. Variables   2. Base     3. Header   4. Layout   5. Buttons
+   6. Panels      7. Forms    8. Auth     9. Table   10. Companies
+   11. Error pages   12. Small screens
+   ========================================================================== */
+
+/* 1. Variables — change colors here and the whole site follows */
+:root {
+    color-scheme: light;
+
+    --pine: #12372a;
+    --pine-soft: #1d4d3c;
+    --gold: #f0b429;
+    --gold-dark: #d99a0b;
+
+    --bg: #f1f4f2;
+    --surface: #ffffff;
+    --text: #17241e;
+    --muted: #5a6b63;
+    --line: #d9e0dc;
+    --field-line: #84948c;
+
+    --green-bg: #dcf0e4;
+    --green-text: #14603b;
+    --red-bg: #fdeaea;
+    --red-text: #a3211f;
+
+    --radius: 10px;
+    --radius-small: 6px;
+}
+
+/* 2. Base */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+a {
+    color: var(--pine-soft);
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--gold-dark);
+}
+
+:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* 3. Header */
+.header {
+    background: var(--pine);
+    color: #fff;
+}
+
+.header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 32px;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 14px 24px;
+}
+
+.header__brand {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.header__brand:hover {
+    color: var(--gold);
+}
+
+.nav {
+    display: flex;
+    gap: 4px;
+}
+
+.nav__link {
+    padding: 8px 12px;
+    border-radius: var(--radius-small);
+    color: #d3e0da;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.nav__link:hover {
+    background: var(--pine-soft);
+    color: #fff;
+}
+
+.nav__link[aria-current="page"] {
+    background: var(--pine-soft);
+    color: var(--gold);
+}
+
+.header__user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    margin-left: auto;
+}
+
+.header__name {
+    overflow: hidden;
+    max-width: 180px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--pine);
+    font-weight: 700;
+    text-transform: uppercase;
+    object-fit: cover;
+}
+
+/* 4. Layout */
+.page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 40px 24px 64px;
+}
+
+.page--narrow {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.page__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.page__title {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+/* 5. Buttons */
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-small);
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.btn--gold {
+    background: var(--gold);
+    color: var(--pine);
+}
+
+.btn--gold:hover {
+    background: var(--gold-dark);
+    color: var(--pine);
+}
+
+.btn--outline {
+    border-color: var(--field-line);
+    background: transparent;
+    color: var(--text);
+}
+
+.btn--outline:hover {
+    border-color: var(--pine);
+    background: var(--bg);
+    color: var(--pine);
+}
+
+.btn--header {
+    padding: 7px 14px;
+    border-color: #5d8172;
+    background: transparent;
+    color: #fff;
+}
+
+.btn--header:hover {
+    background: var(--pine-soft);
+    color: #fff;
+}
+
+.btn--link {
+    padding: 4px;
+    background: none;
+    color: var(--pine-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.btn--link:hover {
+    color: var(--gold-dark);
+}
+
+/* 6. Panels */
+.panel {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.panel__title {
+    font-size: 20px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+/* 7. Forms */
+.field {
+    display: block;
+    margin-bottom: 18px;
+}
+
+.field__label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid var(--field-line);
+    border-radius: var(--radius-small);
+    background: #fff;
+    color: var(--text);
+    font: inherit;
+}
+
+.field textarea {
+    height: 140px;
+    min-height: 90px;
+    resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--pine);
+    outline: 3px solid rgba(240, 180, 41, 0.5);
+    outline-offset: 0;
+}
+
+.field__hint {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.field .errorlist,
+.form__errors .errorlist {
+    margin: 6px 0 0;
+    padding: 0;
+    color: var(--red-text);
+    font-size: 14px;
+    font-weight: 500;
+    list-style: none;
+}
+
+.field:has(.errorlist) input,
+.field:has(.errorlist) select,
+.field:has(.errorlist) textarea {
+    border-color: var(--red-text);
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 18px;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.check input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--pine);
+}
+
+.form__actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* 8. Register, login and email code pages */
+.confirm-wrap {
+    display: grid;
+    place-items: center;
+    padding: 24px 0;
+}
+
+.auth {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px;
+    border-top: 4px solid var(--gold);
+}
+
+.auth .panel__title {
+    margin-bottom: 20px;
+    font-size: 26px;
+    letter-spacing: -0.01em;
+}
+
+.auth .btn--gold {
+    width: 100%;
+    padding: 12px 18px;
+}
+
+.auth__text {
+    margin-top: 20px;
+    color: var(--muted);
+}
+
+.panel__title + .auth__text {
+    margin: -10px 0 20px;
+}
+
+.auth__error {
+    margin-bottom: 18px;
+    padding: 10px 14px;
+    border-radius: var(--radius-small);
+    background: var(--red-bg);
+    color: var(--red-text);
+    font-weight: 500;
+}
+
+.field .auth__code {
+    padding: 12px;
+    font-size: 28px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.3em;
+    text-align: center;
+}
+
+.auth__resend {
+    margin-top: 14px;
+    text-align: center;
+}
+
+/* 9. Vacancies table */
+.table {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-spacing: 0;
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.table th,
+.table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+
+.table th {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.table tbody tr:hover {
+    background: #f8faf9;
+}
+
+.table__title {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.table__number {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.table .table__actions {
+    text-align: right;
+}
+
+.table .table__empty {
+    padding: 48px 18px;
+    text-align: center;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 99px;
+    background: #e8edea;
+    color: #3d4d45;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.badge--green {
+    background: var(--green-bg);
+    color: var(--green-text);
+}
+
+/* 10. Companies */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    align-items: start;
+    gap: 20px;
+}
+
+.vacancy-list {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.vacancy-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    overflow-wrap: anywhere;
+}
+
+.vacancy-list li:last-child {
+    padding-bottom: 0;
+}
+
+/* 11. Error pages */
+.error-page {
+    text-align: center;
+}
+
+.error-page__code {
+    margin-bottom: 8px;
+    color: var(--pine);
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+/* 12. Small screens: every table row becomes a card */
+@media (max-width: 720px) {
+    .header__inner {
+        padding: 12px 16px;
+    }
+
+    .nav {
+        order: 3;
+        width: 100%;
+        margin-left: -12px;
+    }
+
+    .page {
+        padding: 24px 16px 48px;
+    }
+
+    .page__title {
+        font-size: 26px;
+    }
+
+    .auth {
+        padding: 24px 20px;
+    }
+
+    .confirm-wrap {
+        padding: 0;
+    }
+
+    .table,
+    .table tbody,
+    .table tr,
+    .table td {
+        display: block;
+    }
+
+    .table {
+        border: 0;
+        background: none;
+    }
+
+    .table thead {
+        display: none;
+    }
+
+    .table tbody tr {
+        margin-bottom: 14px;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+    }
+
+    .table td {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 6px 0;
+        border: 0;
+        text-align: right;
+    }
+
+    .table td[data-label]::before {
+        content: attr(data-label);
+        color: var(--muted);
+        text-align: left;
+    }
+
+    .table .table__main {
+        display: block;
+        padding-top: 0;
+        text-align: left;
+    }
+
+    .table .table__empty {
+        display: block;
+        padding: 24px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .field-row {
+        grid-template-columns: 1fr;
+    }
+}

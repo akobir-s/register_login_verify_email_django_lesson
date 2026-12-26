@@ -17,15 +17,15 @@
 
             <label class="field">
                 <span class="field__label">Code</span>
-                <input type="text" name="code" maxlength="6" class="input auth__code" required autofocus>
+                <input type="text" name="code" maxlength="6" inputmode="numeric" autocomplete="one-time-code" class="input auth__code" required autofocus>
             </label>
 
             <button type="submit" class="btn btn--gold">Confirm</button>
         </form>
 
-        <form action="{% url "resend_code" pk %}" method='post'>
+        <form action="{% url 'resend_code' pk %}" method="post" class="auth__resend">
             {% csrf_token %}
-            <button type='submit'>Resend code</button>
+            <button type="submit" class="btn btn--link">Resend code</button>
         </form>
     </div>
 </section>

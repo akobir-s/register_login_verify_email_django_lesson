@@ -4,27 +4,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>{% block title %}Job Board{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-    <header>
-        {% if request.user.is_authenticated %}
-            <p>Username: {{request.user.username}}</p>
-            {% if request.user.avatar %}
-                <img width='50' src="{{request.user.avatar.url}}" alt="{{request.user.username}}">
-            {% else %}
-                <p>Not avatar</p>
-            {% endif %}
+    {% with page=request.resolver_match.url_name %}
+    <header class="header">
+        <div class="header__inner">
+            <a class="header__brand" href="{% url 'home' %}">Job Board</a>
 
-            <form method='post' action="{% url "logout" %}">
-                {% csrf_token %}
-                <button type='submit'>logout</button>
-            </form>
-        {% else %}
-            <a href="{% url "register" %}">Register</a>
-            <a href="{% url "login" %}">Login</a>
-        {% endif %}
+            {% if request.user.is_authenticated %}
+                <nav class="nav">
+                    <a class="nav__link" href="{% url 'home' %}" {% if page == 'home' %}aria-current="page"{% endif %}>Vacancies</a>
+                    <a class="nav__link" href="{% url 'companies' %}" {% if page == 'companies' %}aria-current="page"{% endif %}>Companies</a>
+                </nav>
+
+                <div class="header__user">
+                    {% if request.user.avatar %}
+                        <img class="avatar" src="{{ request.user.avatar.url }}" alt="">
+                    {% else %}
+                        <span class="avatar" aria-hidden="true">{{ request.user.username|first }}</span>
+                    {% endif %}
+                    <span class="header__name">{{ request.user.username }}</span>
+
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn--header">Log out</button>
+                    </form>
+                </div>
+            {% else %}
+                <div class="header__user">
+                    <a class="nav__link" href="{% url 'login' %}" {% if page == 'login' %}aria-current="page"{% endif %}>Log in</a>
+                    <a class="nav__link" href="{% url 'register' %}" {% if page == 'register' %}aria-current="page"{% endif %}>Register</a>
+                </div>
+            {% endif %}
+        </div>
     </header>
-    {% block content %}{% endblock content %}
+    {% endwith %}
+
+    <main class="page">
+        {% block content %}{% endblock content %}
+    </main>
 </body>
 </html>

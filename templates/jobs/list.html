@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Vacancies{% endblock %}
+
+{% block content %}
+<div class="page__head">
+    <h1 class="page__title">Vacancies</h1>
+    {% if perms.jobs.add_vacancy %}
+    <a class="btn btn--gold" href="{% url 'create_vacancy' %}">Add vacancy</a>
+    {% endif %}
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Vacancy</th>
+            <th>Company</th>
+            <th>Salary</th>
+            <th>Deadline</th>
+            <th>Added by</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for vacancy in vacancies %}
+        <tr>
+            <td class="table__main">
+                <span class="table__title">{{ vacancy.title }}</span>
+                <span class="badge">{{ vacancy.get_job_type_display }}</span>
+                {% if vacancy.is_remote %}<span class="badge badge--green">Remote</span>{% endif %}
+            </td>
+            <td data-label="Company"><span>{{ vacancy.company.name }}<br><small class="muted">{{ vacancy.company.city }}</small></span></td>
+            <td data-label="Salary" class="table__number">${{ vacancy.salary }}</td>
+            <td data-label="Deadline" class="table__number">{{ vacancy.deadline|date:"d M Y" }}</td>
+            <td data-label="Added by">{{ vacancy.created_by.username }}</td>
+            {% if request.user == vacancy.created_by %}
+            <td class="table__actions"><a href="{% url 'update_vacancy' vacancy.pk %}" aria-label="Edit {{ vacancy.title }}">Edit</a></td>
+            {% endif %}
+        </tr>
+    {% empty %}
+        <tr><td colspan="6" class="table__empty muted">No vacancies yet. Add the first one.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

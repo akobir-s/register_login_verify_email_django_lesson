@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 
-{% block title %}Login{% endblock %}
+{% block title %}Log in{% endblock %}
 
 {% block content %}
 <section class="confirm-wrap">
     <div class="panel auth">
-        <h1 class="panel__title">Login account</h1>
+        <h1 class="panel__title">Log in</h1>
 
         {% if error %}
             <p class="auth__error">{{ error }}</p>
@@ -19,18 +19,15 @@
                 <input type="text" name="username" value="{{ username }}" class="input" required>
             </label>
 
-            
             <label class="field">
                 <span class="field__label">Password</span>
                 <input type="password" name="password" class="input" required>
             </label>
 
-            
-
-            <button type="submit" class="btn btn--gold">Login</button>
+            <button type="submit" class="btn btn--gold">Log in</button>
         </form>
 
-        <p class="auth__text">Dont u have an account? <a href="{% url 'register' %}">REgister </a></p>
+        <p class="auth__text">Don't have an account? <a href="{% url 'register' %}">Register</a></p>
     </div>
 </section>
 {% endblock %}
