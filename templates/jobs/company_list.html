@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% for c in object_list %}
+    <p>{{c.name}}</p>
+    <a href="{% url "company-update" c.pk %}">update</a>
+    <a href="{% url "company-delete" c.pk %}">delete</a>
+    <a href="{% url "company-detail" c.pk %}">detail</a>
+{% endfor %}
+
+{% endblock content %}

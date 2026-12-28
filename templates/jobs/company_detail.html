@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Name: {{object.name}}</h1>
+<h1>City: {{object.city}}</h1>
+<h1>Url: {{object.website}}</h1>
+<a href="{% url "company-update" object.pk %}">Update</a>
+<a href="{% url "company-delete" object.pk %}">Delete</a>
+<a href="{% url "company-list" %}">Back to Companies</a>
+{% endblock content %}

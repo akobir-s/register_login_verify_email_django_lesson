@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<form action="" method='post'>
+    {% csrf_token %}
+    Are you sure to delete this Company
+    <button type='submit'>Delete</button>
+    <a href="{% url "company-list" %}">Cancel</a>
+</form>
+{% endblock content %}

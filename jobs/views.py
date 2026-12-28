@@ -5,6 +5,9 @@ from  django.db import connection, reset_queries
 from .forms import VacancyForm
 from django.http import HttpResponse
 from django.core.exceptions import PermissionDenied
+from django.views.generic import ListView, CreateView, DeleteView, DetailView, UpdateView
+from django.urls import reverse_lazy
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 
 def is_owner(user, vacancy):
     return user == vacancy.created_by
@@ -66,3 +69,31 @@ def update_vacancy(request, pk):
     return render(request, 'jobs/form.html', {'form': form, 'vacancy': vacancy})
 
 
+class ComapanyListView(ListView):
+    model = Company
+    def get_queryset(self):
+        return Company.objects.prefetch_related('vacancies')
+
+
+class CompanyCreateView(CreateView):
+    model  = Company
+    fields = '__all__'
+    success_url = reverse_lazy('company-list')
+
+
+class CompanyDetailView(DetailView):
+    model = Company
+
+class CompanyUpdateView(LoginRequiredMixin, UpdateView):
+    model = Company
+    fields = '__all__'
+    success_url = reverse_lazy('company-list')
+
+
+
+class CompanyDeleteView(UserPassesTestMixin, DeleteView):
+    model = Company
+    success_url = reverse_lazy('company-list')
+
+    def test_func(self):
+        return self.request.user.is_superuser
