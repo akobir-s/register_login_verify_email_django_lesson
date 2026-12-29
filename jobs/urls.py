@@ -9,7 +9,7 @@ urlpatterns = [
     path('update-vacancy/<int:pk>', views.update_vacancy, name='update_vacancy'),
     path('company-list', views.ComapanyListView.as_view(), name='company-list'),
     path('company-create', views.CompanyCreateView.as_view(), name='company-create'),
-    path('company-update/<int:pk>', views.CompanyUpdateView.as_view(), name='company-update'),
-    path('company-delete/<int:pk>', views.CompanyDeleteView.as_view(), name='company-delete'),
-    path('company-detail/<int:pk>', views.CompanyDetailView.as_view(), name='company-detail'),
+    path('company-update/<slug:slug>', views.CompanyUpdateView.as_view(), name='company-update'),
+    path('company-delete/<slug:slug>', views.CompanyDeleteView.as_view(), name='company-delete'),
+    path('company-detail/<slug:slug>', views.CompanyDetailView.as_view(), name='company-detail'),
 ]

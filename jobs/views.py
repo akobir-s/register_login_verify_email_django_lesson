@@ -3,7 +3,6 @@ from django.contrib.auth.decorators import login_required, permission_required, 
 from .models import Vacancy, Company
 from  django.db import connection, reset_queries
 from .forms import VacancyForm
-from django.http import HttpResponse
 from django.core.exceptions import PermissionDenied
 from django.views.generic import ListView, CreateView, DeleteView, DetailView, UpdateView
 from django.urls import reverse_lazy
@@ -72,12 +71,13 @@ def update_vacancy(request, pk):
 class ComapanyListView(ListView):
     model = Company
     def get_queryset(self):
-        return Company.objects.prefetch_related('vacancies')
+        return Company.objects.prefetch_related('vacancies').filter(is_deleted=False)
 
 
 class CompanyCreateView(CreateView):
     model  = Company
-    fields = '__all__'
+    fields = ['name', 'city', 'website']
+
     success_url = reverse_lazy('company-list')
 
 
@@ -86,7 +86,7 @@ class CompanyDetailView(DetailView):
 
 class CompanyUpdateView(LoginRequiredMixin, UpdateView):
     model = Company
-    fields = '__all__'
+    fields = ['name', 'city', 'website']
     success_url = reverse_lazy('company-list')
 
 

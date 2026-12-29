@@ -1,5 +1,7 @@
 from django.db import models
 from django.conf import settings
+from django.utils.text import slugify
+import secrets
 
 
 class Company(models.Model):
@@ -7,12 +9,27 @@ class Company(models.Model):
     name = models.CharField(max_length=255, unique=True)
     city = models.CharField(max_length=200)
     website = models.URLField(blank=True, null=True)
+    is_deleted = models.BooleanField(default=False)
+    slug = models.CharField(null=True)
 
     class Meta:
         verbose_name_plural = 'Companies'
 
     def __str__(self):
         return f'{self.name}'
+
+    def delete(self, *args, **kwargs):
+        self.is_deleted = True
+        self.save()
+
+    def save(self, *args, **kwargs):
+
+        if self.pk is None:
+            self.slug = slugify(self.name + '-' + secrets.token_hex(3))
+
+        return super().save(*args, **kwargs)
+
+    
 
 
 class Vacancy(models.Model):
