@@ -11,5 +11,6 @@ urlpatterns = [
     path('company-create', views.CompanyCreateView.as_view(), name='company-create'),
     path('company-update/<slug:slug>', views.CompanyUpdateView.as_view(), name='company-update'),
     path('company-delete/<slug:slug>', views.CompanyDeleteView.as_view(), name='company-delete'),
+    path('company-hard-delete/<slug:slug>', views.delete_company, name='company-hard-delete'),
     path('company-detail/<slug:slug>', views.CompanyDetailView.as_view(), name='company-detail'),
 ]

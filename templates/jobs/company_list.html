@@ -6,6 +6,7 @@
     <p>{{c.name}}</p>
     <a href="{% url "company-update" c.slug %}">update</a>
     <a href="{% url "company-delete" c.slug %}">delete</a>
+    <a href="{% url "company-hard-delete" c.slug %}">hard delete</a>
     <a href="{% url "company-detail" c.slug %}">detail</a>
 {% endfor %}
 

@@ -29,7 +29,9 @@ class Company(models.Model):
 
         return super().save(*args, **kwargs)
 
-    
+
+    def hard_delete(self, *args, **kwargs):
+        super().delete(*args, **kwargs)
 
 
 class Vacancy(models.Model):
@@ -54,3 +56,13 @@ class Vacancy(models.Model):
 
     def __str__(self):
         return f'{self.title}, {self.company.name}'
+
+
+class ActivityLog(models.Model):
+
+    company_name = models.CharField(max_length=255)
+    action = models.CharField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.company_name}, {self.action}'

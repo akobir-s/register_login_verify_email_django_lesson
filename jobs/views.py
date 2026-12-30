@@ -97,3 +97,13 @@ class CompanyDeleteView(UserPassesTestMixin, DeleteView):
 
     def test_func(self):
         return self.request.user.is_superuser
+
+
+def delete_company(request, slug):
+    company = get_object_or_404(Company, slug=slug)
+
+    if request.method=='POST':
+        company.hard_delete()
+        return redirect('company-list')
+
+    return render(request, 'jobs/company_confirm_delete.html')
